@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burn & Brew — Cigar Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a0e06;
+    --bg2: #2a1a0a;
+    --gold: #c8a86a;
+    --gold-light: #e8c88a;
+    --brown: #6b3a1a;
+    --brown-light: #a07040;
+    --cream: #f5e8d0;
+    --text-muted: #a08060;
+    --text-dim: #6b4a2a;
+    --card-bg: #fffdf8;
+    --card-border: #e8ddd0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 50%, #3a2010 100%);
+    min-height: 100vh;
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--cream);
+    padding-bottom: 60px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(180deg, #120a04 0%, #1e1006 100%);
+    padding: 36px 20px 28px;
+    text-align: center;
+    border-bottom: 2px solid var(--brown);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0, rgba(255,255,255,0.012) 1px, transparent 0, transparent 50%);
+    background-size: 14px 14px;
+  }
+  .header-inner { position: relative; }
+  .header-flame { font-size: 32px; margin-bottom: 6px; }
+  .header-brand {
+    font-size: 10px; letter-spacing: 6px; color: var(--gold);
+    font-family: 'Playfair Display', serif; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .header-title {
+    font-size: 32px; font-family: 'Playfair Display', serif;
+    color: var(--cream); font-weight: 900; margin-bottom: 8px;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+  }
+  .header-sub { color: var(--text-muted); font-size: 13px; font-style: italic; }
+
+  /* CONTROLS */
+  .controls { padding: 16px 16px 0; }
+  .search-input {
+    width: 100%; padding: 11px 16px; border-radius: 10px;
+    border: 1.5px solid var(--brown);
+    background: rgba(255,255,255,0.07); color: var(--cream);
+    font-size: 14px; font-family: 'Source Serif 4', serif;
+    outline: none; margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .search-input::placeholder { color: var(--text-muted); }
+  .search-input:focus { border-color: var(--gold); }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 5px 13px; border-radius: 99px;
+    border: 1.5px solid var(--brown);
+    background: transparent; color: var(--gold);
+    font-size: 11px; cursor: pointer;
+    font-family: 'Source Serif 4', serif; font-weight: 600;
+    transition: all 0.15s; letter-spacing: 0.5px;
+  }
+  .filter-btn:hover { background: rgba(107,58,26,0.3); }
+  .filter-btn.active {
+    background: var(--brown); color: var(--cream); border-color: var(--gold);
+  }
+
+  /* INFO PANELS */
+  .panel {
+    margin: 16px 16px 0;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px; padding: 14px 16px;
+    border: 1px solid rgba(200,168,106,0.2);
+  }
+  .panel-title {
+    font-size: 10px; color: var(--gold); letter-spacing: 4px;
+    font-family: 'Playfair Display', serif; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .strength-grid { display: flex; flex-direction: column; gap: 8px; }
+  .strength-row { display: flex; align-items: center; gap: 10px; }
+  .strength-dots { display: flex; gap: 3px; }
+  .dot {
+    width: 14px; height: 7px; border-radius: 3px;
+    background: rgba(200,168,106,0.2);
+  }
+  .dot.filled { background: var(--gold); }
+  .strength-label { font-size: 12px; color: var(--cream); font-weight: 600; min-width: 110px; }
+  .strength-desc { font-size: 11px; color: var(--text-muted); font-style: italic; }
+
+  .cheat-row { display: flex; gap: 8px; margin-bottom: 7px; align-items: flex-start; }
+  .cheat-type { font-size: 11px; color: var(--gold); font-weight: 600; min-width: 170px; flex-shrink: 0; }
+  .cheat-rec { font-size: 11px; color: #d4b890; line-height: 1.5; }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 24px 16px 14px;
+  }
+  .divider-line { flex: 1; height: 1px; background: rgba(200,168,106,0.25); }
+  .divider-badge {
+    padding: 5px 16px; border-radius: 99px;
+    font-size: 11px; font-family: 'Playfair Display', serif;
+    letter-spacing: 3px; font-weight: 700; text-transform: uppercase;
+    color: #fff;
+  }
+  .badge-mild { background: #7aaa6a; }
+  .badge-mild-med { background: #a07840; }
+  .badge-med-full { background: #7a4e28; }
+  .badge-full { background: #5a2810; }
+
+  /* CARDS */
+  .cards { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px; padding: 14px 16px 12px 20px;
+    cursor: pointer; transition: all 0.2s ease;
+    position: relative; overflow: hidden;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(107,58,26,0.12); }
+  .card.open {
+    border-color: var(--brown);
+    box-shadow: 0 4px 20px rgba(107,58,26,0.18);
+  }
+  .card-accent {
+    position: absolute; top: 0; left: 0; width: 5px; bottom: 0; border-radius: 12px 0 0 12px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+  .card-name {
+    font-size: 15px; font-weight: 700; color: #2a1a0e;
+    font-family: 'Playfair Display', serif; line-height: 1.3;
+  }
+  .card-price {
+    font-size: 17px; font-weight: 800; color: var(--brown);
+    font-family: 'Playfair Display', serif; white-space: nowrap; flex-shrink: 0;
+  }
+  .card-origin { font-size: 11px; color: #8a6a4a; margin-bottom: 8px; }
+  .card-dots { display: flex; gap: 3px; align-items: center; margin-bottom: 7px; }
+  .card-dot { width: 16px; height: 7px; border-radius: 3px; transition: background 0.2s; }
+  .card-dot.filled { background: #6b3a1a; }
+  .card-dot.empty { background: #e0d4c4; }
+  .card-body-label { font-size: 10px; color: #8a6a4a; margin-left: 5px; letter-spacing: 1px; }
+  .card-tag {
+    display: inline-block;
+    background: rgba(107,58,26,0.08); color: var(--brown);
+    border-radius: 99px; padding: 2px 10px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.3px;
+    margin-bottom: 2px;
+  }
+  .card-details { display: none; margin-top: 10px; border-top: 1px solid #e8ddd0; padding-top: 10px; }
+  .card.open .card-details { display: block; }
+  .flavor-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+  .flavor-tag {
+    background: rgba(107,58,26,0.08); color: #7a4a20;
+    border-radius: 99px; padding: 2px 9px;
+    font-size: 10px; border: 1px solid rgba(107,58,26,0.15);
+  }
+  .card-notes { font-size: 12px; color: #5a4030; line-height: 1.65; font-style: italic; }
+  .card-toggle {
+    font-size: 10px; color: #b09070; text-align: right; margin-top: 5px;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center; padding: 24px 16px 0;
+    color: var(--text-dim); font-size: 11px; font-style: italic;
+  }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  @media (max-width: 480px) {
+    .header-title { font-size: 26px; }
+    .cheat-type { min-width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-flame">🔥</div>
+    <div class="header-brand">Burn &amp; Brew</div>
+    <h1 class="header-title">Cigar Study Guide</h1>
+    <p class="header-sub">Staff reference — tap any cigar for full details</p>
+  </div>
+</div>
+
+<div class="controls">
+  <input class="search-input" type="text" placeholder="Search by name, flavor, country..." id="searchInput" oninput="filterCigars()">
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('All', this)">All</button>
+    <button class="filter-btn" onclick="setFilter('Mild', this)">Mild</button>
+    <button class="filter-btn" onclick="setFilter('Mild–Medium', this)">Mild–Medium</button>
+    <button class="filter-btn" onclick="setFilter('Medium–Full', this)">Medium–Full</button>
+    <button class="filter-btn" onclick="setFilter('Full', this)">Full</button>
+    <button class="filter-btn" onclick="setFilter('Flavored', this)">Flavored</button>
+  </div>
+</div>
+
+<!-- Body Strength Guide -->
+<div class="panel">
+  <div class="panel-title">Body Strength Guide</div>
+  <div class="strength-grid">
+    <div class="strength-row">
+      <div class="strength-dots"><div class="dot filled"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <span class="strength-label">Mild</span>
+      <span class="strength-desc">Easy, smooth — great for beginners</span>
+    </div>
+    <div class="strength-row">
+      <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div>
+      <span class="strength-label">Mild–Medium</span>
+      <span class="strength-desc">Some complexity, still approachable</span>
+    </div>
+    <div class="strength-row">
+      <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+      <span class="strength-label">Medium–Full</span>
+      <span class="strength-desc">Bold, for experienced smokers</span>
+    </div>
+    <div class="strength-row">
+      <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+      <span class="strength-label">Full</span>
+      <span class="strength-desc">Powerful, limited/premium tier</span>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Matcher -->
+<div class="panel">
+  <div class="panel-title">Quick Customer Matcher</div>
+  <div class="cheat-row"><span class="cheat-type">→ First-time smoker</span><span class="cheat-rec">Tatiana, Baccarat Churchill, Macanudo Cafe</span></div>
+  <div class="cheat-row"><span class="cheat-type">→ Wants something sweet</span><span class="cheat-rec">Deadwood line, Tatiana, Maker's Mark Bourbon</span></div>
+  <div class="cheat-row"><span class="cheat-type">→ Bourbon/whiskey lover</span><span class="cheat-rec">Diesel Whiskey Row, Maker's Mark Bourbon Cigar</span></div>
+  <div class="cheat-row"><span class="cheat-type">→ Wants bold/full body</span><span class="cheat-rec">My Father Opulencia, Alec Bradley Black Market</span></div>
+  <div class="cheat-row"><span class="cheat-type">→ Looking for a gift</span><span class="cheat-rec">Cohiba Blue, Gurkha Cellar Reserve, CAO America</span></div>
+  <div class="cheat-row"><span class="cheat-type">→ Budget-conscious</span><span class="cheat-rec">Deadwood line, Zino Nicaragua, La Gloria Cubana</span></div>
+  <div class="cheat-row"><span class="cheat-type">→ Experienced smoker</span><span class="cheat-rec">Oliva Serie V, Rocky Patel 1990, My Father Opulencia</span></div>
+</div>
+
+<!-- CIGAR SECTIONS -->
+<div id="cigar-container"></div>
+
+<div class="footer">37 cigars · Burn &amp; Brew Staff Guide · Tap any card for tasting notes</div>
+
+<script>
+const cigars = [
+  // MILD
+  { name:"Tatiana Vanilla", price:7.00, body:"Mild", bodyNum:1, country:"Dominican Republic", wrapper:"Indonesian", flavors:["Vanilla","Cream","Sweet"], category:"Flavored", tag:"🍦 Beginner-Friendly", notes:"Very gentle with a sweet tip. One of the easiest smokes we carry. Great intro cigar. Wife/partner approved.", color:"#d4c890" },
+  { name:"Tatiana Honey", price:7.00, body:"Mild", bodyNum:1, country:"Dominican Republic", wrapper:"Indonesian", flavors:["Honey","Light Tobacco","Sweet"], category:"Flavored", tag:"🍯 Beginner-Friendly", notes:"Natural honey sweetness blended with light tobacco. Smooth and aromatic tip.", color:"#f5d97a" },
+  { name:"Tatiana Cognac", price:7.00, body:"Mild", bodyNum:1, country:"Dominican Republic", wrapper:"Indonesian", flavors:["Cognac","Sweet","Subtle Spice"], category:"Flavored", tag:"🥃 Beginner-Friendly", notes:"Subtle cognac notes with a sweet finish. Pairs well with spirits. Great room aroma.", color:"#e8c99a" },
+  { name:"Tatiana Groovy Blue", price:7.00, body:"Mild", bodyNum:1, country:"Dominican Republic", wrapper:"Indonesian", flavors:["Mixed Berries","Vanilla","Acacia Honey","Cognac"], category:"Flavored", tag:"🫐 Most Popular Tatiana", notes:"Most popular Tatiana. Sweet, aromatic, smooth. Berries soaked in vanilla with honey and cognac. Amazing room note — non-smokers love the smell.", color:"#b8cce4" },
+  { name:"Baccarat Churchill", price:9.99, body:"Mild", bodyNum:1, country:"Honduras", wrapper:"Connecticut", flavors:["Honey-Sweet","Cedar","Cream"], category:"Mild", tag:"🎁 Great Gift", notes:"Naturally sweet honey cap. Classic beginner or gift cigar. Easy draw, smooth from start to finish.", color:"#e8dcc8" },
+  { name:"Isla del Sol Drew Estate Toro", price:5.99, body:"Mild", bodyNum:1, country:"Nicaragua", wrapper:"Connecticut", flavors:["Cream","Cedar","Light Spice"], category:"Mild", tag:"💰 Best Value", notes:"Made by Drew Estate — a major premium maker. Most affordable entry point we carry. Easy, enjoyable smoke.", color:"#d4e8c2" },
+  { name:"Macanudo Cafe Hampton Court", price:16.99, body:"Mild", bodyNum:1, country:"Dominican Republic", wrapper:"Connecticut Shade", flavors:["Cream","Wood","Almonds","Light Spice"], category:"Mild", tag:"⭐ 90 Rated — World Classic", notes:"One of the world's best-selling cigars since 1971. Comes in a cedar-lined aluminum tube. Consistent, reliable, and smooth every single time.", color:"#f2e8d0" },
+  { name:"Macanudo Cafe (Kuba Kuba)", price:13.99, body:"Mild", bodyNum:1, country:"Dominican Republic", wrapper:"Connecticut Shade", flavors:["Cream","Cedar","Vanilla"], category:"Mild", tag:"🏆 Iconic Brand", notes:"Same classic Macanudo Cafe profile. Slightly richer draw. Great for someone who enjoyed the Hampton Court and wants to try another size.", color:"#eedfc4" },
+  { name:"Maker's Mark / Ted's Bourbon Cigar", price:14.99, body:"Mild", bodyNum:1, country:"Dominican Republic", wrapper:"Ecuadorian Sumatra", flavors:["Bourbon","Cedar","Natural Tobacco","Sweetness"], category:"Flavored", tag:"🥃 Conversation Piece", notes:"Tobacco aged near Maker's Mark bourbon by evaporation — not infused, so you get real tobacco flavor plus bourbon character. Sealed in a wax-dipped glass tube. One of our most-gifted cigars.", color:"#d4a96a" },
+
+  // MILD–MEDIUM
+  { name:"Rhum Dominican", price:8.99, body:"Mild–Medium", bodyNum:2, country:"Dominican Republic", wrapper:"Connecticut", flavors:["Rum","Sweet","Light Tobacco"], category:"Flavored", tag:"🍹 Tropical & Sweet", notes:"Sweet rum-infused Dominican cigar. Easy, approachable, and aromatic. Good budget option.", color:"#c8e8d8" },
+  { name:"CAO Brazil Piranha", price:9.99, body:"Mild–Medium", bodyNum:2, country:"Honduras", wrapper:"Brazilian Arapiraca", flavors:["Earth","Sweetness","Nut","Spice"], category:"Mild–Medium", tag:"🌿 Unique Wrapper", notes:"Brazilian Arapiraca wrapper is rare — earthy, sweet, and nutty character from volcanic soil. Interesting and distinctive conversation piece.", color:"#b8a878" },
+  { name:"Cuban Round Robusto Maduro", price:9.99, body:"Mild–Medium", bodyNum:2, country:"Dominican Republic", wrapper:"Maduro", flavors:["Earth","Dark Chocolate","Cedar"], category:"Mild–Medium", tag:"🔥 Dark & Smooth", notes:"Dark maduro wrapper. Smooth, earthy, chocolatey notes. Great value for someone stepping into darker cigars.", color:"#8b6b4a" },
+  { name:"Perdomo Robusto 10th Anniversary", price:10.99, body:"Mild–Medium", bodyNum:2, country:"Nicaragua", wrapper:"Connecticut", flavors:["Coffee","Cream","Nuts","Cedar"], category:"Mild–Medium", tag:"☕ Perfect Morning Smoke", notes:"Coffee and cream with a smooth, nutty finish. Consistently well-reviewed. Reliable daily smoke.", color:"#c8b89a" },
+  { name:"La Gloria Cubana 5x50", price:10.99, body:"Mild–Medium", bodyNum:2, country:"Dominican Republic", wrapper:"Natural", flavors:["Cedar","Earth","Spice"], category:"Mild–Medium", tag:"🇨🇺 Cuban Heritage", notes:"Brand with Cuban heritage. Earthy, spicy, cedar notes. Well-made and consistent. Good name recognition.", color:"#c8d8a8" },
+  { name:"Campeor Campeon Guardian of the Farm", price:11.99, body:"Mild–Medium", bodyNum:2, country:"Honduras", wrapper:"Natural", flavors:["Cream","Earth","Mild Spice"], category:"Mild–Medium", tag:"💪 Solid Value", notes:"Smooth, accessible medium-bodied stick. Earthy and creamy with mild spice. Good for someone ready to step past mild.", color:"#d8c8a8" },
+  { name:"Arturo Fuente 858 Anniversary", price:12.99, body:"Mild–Medium", bodyNum:2, country:"Dominican Republic", wrapper:"Cameroon", flavors:["Cedar","Leather","Dark Chocolate","Mild Spice"], category:"Mild–Medium", tag:"⭐ Legendary Brand", notes:"One of the most trusted names in cigars. Classic everyday smoke with a beautiful Cameroon wrapper. Fuente never disappoints — safe recommendation for almost anyone.", color:"#e8c8a0" },
+  { name:"H. Upmann Reserve Corona", price:12.99, body:"Mild–Medium", bodyNum:2, country:"Honduras", wrapper:"Connecticut", flavors:["Cream","Cedar","Mild Spice"], category:"Mild–Medium", tag:"🎩 Refined & Classic", notes:"Legendary brand originally from Cuba, now made in Honduras. Creamy, smooth, slightly spicy. Excellent construction and consistent quality.", color:"#d0c8b8" },
+  { name:"Montecristo White", price:12.99, body:"Mild–Medium", bodyNum:2, country:"Dominican Republic", wrapper:"Connecticut Shade", flavors:["Cream","Nuts","Cedar","Light Sweetness"], category:"Mild–Medium", tag:"🏛️ Iconic Name", notes:"Smooth from start to finish. Connecticut shade wrapper. Name that customers recognize and trust. Great everyday recommendation.", color:"#f0f0e8" },
+  { name:"Brickhouse Classic 'Mighty Mighty'", price:12.99, body:"Mild–Medium", bodyNum:2, country:"Honduras", wrapper:"Honduran", flavors:["Earth","Cream","Cedar","Mild Pepper"], category:"Mild–Medium", tag:"🧱 Solid Everyday", notes:"Well-balanced, reliable everyday cigar. Earthy and creamy with a mild pepper finish. Great draw and construction at a fair price.", color:"#c8b8a0" },
+  { name:"Rocky Patel RP 1990 Vintage", price:13.99, body:"Mild–Medium", bodyNum:2, country:"Honduras", wrapper:"Ecuadorian Sumatra", flavors:["Cocoa","Cedar","Earth","Sweet Spice"], category:"Mild–Medium", tag:"⭐ Multiple 90+ Ratings", notes:"Multiple 90+ ratings from major cigar publications. Aged Ecuadorian Sumatra wrapper. Cocoa, cedar, and sweet spice — very consistent and satisfying.", color:"#c0a880" },
+  { name:"M by Macanudo Coffee", price:12.99, body:"Mild–Medium", bodyNum:2, country:"Dominican Republic", wrapper:"Connecticut", flavors:["Coffee","Cocoa","Cream"], category:"Mild–Medium", tag:"☕ Coffee Notes", notes:"Richer upgrade from the standard Macanudo. Distinct coffee and cocoa notes. Still smooth and accessible. Great with a cup of coffee.", color:"#a07850" },
+  { name:"Camacho Connecticut Toro", price:10.99, body:"Mild–Medium", bodyNum:2, country:"Honduras", wrapper:"Ecuadorian Connecticut", flavors:["Cream","Light Pepper","Cedar","Nuts"], category:"Mild–Medium", tag:"💪 Punches Above Weight", notes:"Connecticut wrapper but with bold Honduran Ligero on the inside — more flavor than expected. Often compared to a Davidoff. Surprising for the price.", color:"#d8e8c8" },
+  { name:"Romeo y Julieta 1875", price:14.99, body:"Mild–Medium", bodyNum:2, country:"Nicaragua", wrapper:"Nicaraguan Connecticut", flavors:["Cream","Earth","Cedar","Wood"], category:"Mild–Medium", tag:"🌹 Brand Since 1875", notes:"Iconic brand since 1875. Creamy and earthy in the first half with wood notes toward the finish. Very approachable. Name everyone recognizes.", color:"#e8c0c0" },
+  { name:"Gurkha Cellar Reserve", price:17.99, body:"Mild–Medium", bodyNum:2, country:"Dominican Republic", wrapper:"Criollo '98 (15yr Aged)", flavors:["Cream","Nuts","Cedar","Balance"], category:"Mild–Medium", tag:"💎 15-Year Aged Tobacco", notes:"All tobacco aged 15 years — the wrapper too. Creamy, nutty, and extremely well-balanced. Gurkha's best line. Perfect gift or treat-yourself cigar.", color:"#d4c0a0" },
+
+  // MEDIUM–FULL
+  { name:"Deadwood Sweet Jane", price:10.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Maduro", flavors:["Chocolate","Earth","Black Pepper","Baking Spice"], category:"Medium–Full", tag:"🍫 Perfect Dessert Cigar", notes:"Made by Drew Estate. Dark Maduro wrapper with a sweet cap (not overpowering). Rich dessert-style cigar. Dark chocolate, earth, black pepper. One of the best in its category.", color:"#8b5e3c" },
+  { name:"Deadwood Crazy Alice", price:10.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Maduro", flavors:["Pepper","Anise","Dried Fruit","Earth"], category:"Medium–Full", tag:"🌀 Wildest Shape in the Case", notes:"Unique pyramid/figurado shape with a pigtail — most visually unique cigar in the humidor. Sweet cap with pepper, anise, dried fruit and earth notes.", color:"#7a4a2a" },
+  { name:"Deadwood Fat Bottom Betty Toro", price:14.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Maduro", flavors:["Cocoa","Black Pepper","Caramel","Sweet Cap"], category:"Medium–Full", tag:"🔥 Bold & Sweet", notes:"Larger ring gauge than Sweet Jane. Long oily peppery finish with cocoa and caramelized sugar. Pairs great with bourbon or coffee.", color:"#6b4a2a" },
+  { name:"Deadwood Leather", price:12.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Maduro", flavors:["Leather","Earth","Dark Spice","Sweet Cap"], category:"Medium–Full", tag:"🤎 Earthy & Rich", notes:"More understated than the other Deadwood sisters. Earthy and leathery with Maduro sweetness. Less sweet up front — good for someone who wants the Deadwood quality without as much sweetness.", color:"#5c3a1e" },
+  { name:"Alec Bradley Prensado Lost Art", price:14.99, body:"Medium–Full", bodyNum:3, country:"Honduras", wrapper:"Honduran", flavors:["Graham Cracker","Cayenne","Earth","Root Beer","Leather"], category:"Medium–Full", tag:"📦 Box Pressed", notes:"Box-pressed (square shape) — feels distinctive in the hand. Companion to the award-winning Prensado line. Bold but not abrasive. Companion to the 96-rated Prensado.", color:"#9b7040" },
+  { name:"Alec Bradley Black Market Churchill", price:12.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Nicaraguan", flavors:["Leather","Espresso","Black Pepper","Earth"], category:"Medium–Full", tag:"🖤 Bold Nicaraguan", notes:"Dark and bold profile — leather, espresso, and black pepper. Popular with experienced smokers. Good price point for what you get.", color:"#4a3020" },
+  { name:"Diesel Whiskey Row Robusto", price:13.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Ecuadorian Habano", flavors:["Oak","White Pepper","Almond","Vanilla","Leather"], category:"Medium–Full", tag:"🥃 Bourbon Barrel Aged", notes:"Binder leaves aged in Rabbit Hole Bourbon barrels using a proprietary evaporation process. Great for whiskey lovers. Oak, pepper, then almond and vanilla — medium body, not overpowering.", color:"#8b6030" },
+  { name:"CAO America Potomac Robusto", price:16.99, body:"Medium–Full", bodyNum:3, country:"Dominican Republic", wrapper:"Barber Pole (Two-Toned)", flavors:["Roasted Meat","Sweet Cedar","Chocolate","Cinnamon","Cream"], category:"Medium–Full", tag:"🇺🇸 92 Rated — Eye-Catching", notes:"Two-toned barber pole wrapper (light and dark leaves woven together) — biggest conversation starter in the case. 92-rated. Roasted meat, sweet cedar, chocolate, and cinnamon. Medium-to-full.", color:"#c87040" },
+  { name:"Cohiba Blue Robusto", price:19.99, body:"Medium–Full", bodyNum:3, country:"Honduras", wrapper:"Honduran OSA (Olancho San Agustin)", flavors:["Cocoa","Caramel","Earth","Toast","Light Sweetness"], category:"Medium–Full", tag:"💙 Luxury Presentation", notes:"Rare Honduran OSA wrapper used for both wrapper AND binder — unique construction. Velvety, sophisticated. Cocoa, caramel, and toast. Premium blue packaging. Great special occasion or gift cigar.", color:"#4a7aaa" },
+  { name:"Oliva Serie V", price:12.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Nicaraguan", flavors:["Coffee","Black Pepper","Baking Spice","Leather","Chocolate"], category:"Medium–Full", tag:"🏆 #3 Cigar of the Year", notes:"Multi award-winning. Ranked #3 Cigar of the Year by Cigar Aficionado. Coffee, pepper, baking spice, leather and chocolate. One of the best cigars in its price range — go-to recommendation for any serious smoker.", color:"#5a4030" },
+  { name:"My Father La Opulencia", price:14.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Mexican San Andres Oscuro", flavors:["Black Pepper","Espresso","Wood","Leather","Spice"], category:"Medium–Full", tag:"🥇 #2 Cigar of the Year 2018", notes:"Crafted by legendary Don Pepin Garcia. Rated #2 Cigar of the Year by Cigar Aficionado 2018. Full-bodied, complex, and highly decorated. For experienced smokers who want the best.", color:"#3a2a18" },
+  { name:"Zino Nicaragua Toro", price:10.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Nicaraguan", flavors:["Earth","Spice","Pepper","Dark Tobacco"], category:"Medium–Full", tag:"🌋 Full Nicaraguan", notes:"From the Davidoff family of brands. Earthy, spicy, bold Nicaraguan puro. Great value for a premium-brand cigar at this price.", color:"#6a5040" },
+  { name:"Undercrown 10 Toro", price:12.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Honduran Habano", flavors:["Espresso","Dark Chocolate","Cedar","Spice"], category:"Medium–Full", tag:"🎂 10th Anniversary Blend", notes:"Drew Estate's anniversary blend — a step up from the standard Undercrown line. Rich espresso and dark chocolate. Great for Drew Estate fans.", color:"#4a3828" },
+  { name:"Shady Moose 6.5x60", price:12.99, body:"Medium–Full", bodyNum:3, country:"Nicaragua", wrapper:"Natural", flavors:["Earth","Cedar","Spice","Cream"], category:"Medium–Full", tag:"🦌 Big Ring Gauge", notes:"Large 60 ring gauge — one of the biggest smokes in the case. Long, leisurely smoke. Earthy, cedar, and cream notes.", color:"#7a6848" },
+  { name:"Kristoff San Andres", price:12.99, body:"Medium–Full", bodyNum:3, country:"Honduras", wrapper:"Mexican San Andres", flavors:["Earth","Spice","Dark Tobacco","Cedar"], category:"Medium–Full", tag:"🌶️ Bold San Andres", notes:"Mexican San Andres wrapper known for its spicy, earthy character from volcanic soil. Bold and satisfying. Good for someone who wants a step up in body.", color:"#7a5838" },
+
+  // FULL
+  { name:"Rocky Patel Year of the Dragon", price:39.99, body:"Full", bodyNum:4, country:"Nicaragua", wrapper:"Special Limited Edition", flavors:["Complex","Rich","Spice","Aged Tobacco"], category:"Premium", tag:"🐉 Limited Edition Collector", notes:"Limited edition with beautiful collector packaging. Premium aged tobaccos. Bold and complex. Trophy smoke for a serious enthusiast or special occasion.", color:"#c04040" },
+  { name:"P&K Punch Seleccion Toro", price:29.99, body:"Full", bodyNum:4, country:"Honduras", wrapper:"Natural", flavors:["Rich","Robust","Earth","Spice"], category:"Premium", tag:"🥊 Premium Bundle", notes:"Excellent construction. Rich and robust. Great value for a premium-tier cigar. Good step up for someone ready to explore full-bodied smokes.", color:"#804040" },
+];
+
+const bodyOrder = ["Mild","Mild–Medium","Medium–Full","Full"];
+const badgeClass = { "Mild":"badge-mild","Mild–Medium":"badge-mild-med","Medium–Full":"badge-med-full","Full":"badge-full" };
+const bodyIcon = { "Mild":"🌿","Mild–Medium":"🟤","Medium–Full":"🔥","Full":"💀" };
+
+let activeFilter = "All";
+
+function buildCards() {
+  const container = document.getElementById("cigar-container");
+  container.innerHTML = "";
+
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered = cigars.filter(c => {
+    const matchFilter = activeFilter === "All" ||
+      c.body === activeFilter ||
+      (activeFilter === "Flavored" && c.category === "Flavored");
+    const matchSearch = !search ||
+      c.name.toLowerCase().includes(search) ||
+      c.flavors.some(f => f.toLowerCase().includes(search)) ||
+      c.country.toLowerCase().includes(search) ||
+      c.wrapper.toLowerCase().includes(search);
+    return matchFilter && matchSearch;
+  });
+
+  bodyOrder.forEach(body => {
+    const group = filtered.filter(c => c.body === body).sort((a,b) => a.price - b.price);
+    if (!group.length) return;
+
+    const section = document.createElement("div");
+
+    const divider = document.createElement("div");
+    divider.className = "section-divider";
+    divider.innerHTML = `
+      <div class="divider-line"></div>
+      <div class="divider-badge ${badgeClass[body]}">${bodyIcon[body]} ${body.toUpperCase()}</div>
+      <div class="divider-line"></div>
+    `;
+    section.appendChild(divider);
+
+    const cards = document.createElement("div");
+    cards.className = "cards";
+
+    group.forEach(cigar => {
+      const bodyLabels = ["","MILD","MILD-MED","MED-FULL","FULL"];
+      const dots = [1,2,3,4].map(i =>
+        `<div class="card-dot ${i <= cigar.bodyNum ? 'filled' : 'empty'}"></div>`
+      ).join("");
+      const flavorTags = cigar.flavors.map(f => `<span class="flavor-tag">${f}</span>`).join("");
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.id = "card-" + cigar.name.replace(/\s+/g,"-").replace(/[^a-zA-Z0-9-]/g,"");
+      card.innerHTML = `
+        <div class="card-accent" style="background:${cigar.color}"></div>
+        <div class="card-top">
+          <div class="card-name">${cigar.name}</div>
+          <div class="card-price">$${cigar.price.toFixed(2)}</div>
+        </div>
+        <div class="card-origin">${cigar.country} · ${cigar.wrapper}</div>
+        <div class="card-dots">${dots}<span class="card-body-label">${bodyLabels[cigar.bodyNum]}</span></div>
+        <div class="card-tag">${cigar.tag}</div>
+        <div class="card-details">
+          <div class="flavor-tags">${flavorTags}</div>
+          <p class="card-notes">${cigar.notes}</p>
+        </div>
+        <div class="card-toggle">▼ tap for details</div>
+      `;
+      card.onclick = function() {
+        const isOpen = this.classList.contains("open");
+        this.classList.toggle("open");
+        this.querySelector(".card-toggle").textContent = isOpen ? "▼ tap for details" : "▲ tap to collapse";
+      };
+      cards.appendChild(card);
+    });
+
+    section.appendChild(cards);
+    container.appendChild(section);
+  });
+
+  if (!container.innerHTML) {
+    container.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:40px 16px;font-style:italic;">No cigars match your search.</div>`;
+  }
+}
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  buildCards();
+}
+
+function filterCigars() { buildCards(); }
+
+buildCards();
+</script>
+</body>
+</html>
